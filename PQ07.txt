@@ -1,0 +1,210 @@
+﻿Chapter 7
+
+QFP Execution Semantics
+Formal Laws of Field-Native Execution
+
+proFQuansistor
+
+Abstract
+This document formalizes the execution semantics of the Quansistor Field
+Processor (QFP) as a field-native computational system. Execution is
+defined as the admissible evolution of computational fields under the
+action of Quansistor operators, without reliance on instruction streams,
+symbolic control flow, or projection into Boolean logic.
+QFP execution semantics specify the laws governing state transitions,
+operator admissibility, and trajectory formation within the field. These
+laws replace classical fetch–decode–execute models with a transition sys-
+tem in which execution progress is determined by operator compatibility
+and field structure rather than by external sequencing mechanisms.
+The document introduces a precise notion of execution state, admissible
+transition, and execution trajectory for QFP systems. It establishes
+the conditions under which operator actions may occur, how concurrent
+actions compose, and how execution progresses or terminates as an
+intrinsic property of field evolution.
+
+By defining execution semantics independently of physical realization, this chapter provides a
+rigorous foundation for operator-first instruction spaces, field-native scheduling, and native field
+contracts developed in subsequent documents. It marks the point at which QFP transitions from
+an ontological concept to a formally specified execution model within the QFC framework.
+
+1 Execution State and Admissibility
+
+Execution in the Quansistor Field Processor is governed by explicit laws defining which field
+transformations are permissible and how execution progresses. Central to these laws is the notion
+of an execution state and the criterion of admissibility that regulates state transitions. Together,
+they replace classical notions of instruction sequencing, control flow, and execution context.
+An execution state in QFP is defined as an admissible configuration of the computational field.
+Let F denote the space of all possible field configurations. The execution state space S ⊆ F
+consists of those configurations that satisfy the structural and operational constraints of the QFP
+system. These constraints are intrinsic to the field and are not imposed by external control logic.
+Execution proceeds through transitions between states in S. A transition from state st ∈ S to
+a candidate state st+1 ∈ F is induced by the application of a Quansistor operator Q. Such a
+transition is admissible if and only if the resulting configuration st+1 lies within the admissible
+state space S. Admissibility is therefore a predicate on operator application rather than on
+operator identity.
+
+38
+
+
+
+Formally, let A(s, Q) denote the admissibility predicate evaluating whether the application of
+operator Q to state s yields a valid successor state. Execution semantics require that
+
+st+1 = Q(st) is executable if and only if A(st, Q) = true.
+
+No execution step may occur outside this condition. Admissibility thus functions as the primary
+execution law of QFP.
+Admissibility encapsulates multiple constraints without decomposing them into separate control
+mechanisms. These constraints include locality preservation, compatibility with existing field
+structure, and consistency with active native field contracts. Importantly, admissibility is
+evaluated intrinsically, without inspecting symbolic values or branching on conditions. Operator
+application either preserves admissibility or it does not.
+Concurrency arises naturally from admissibility. Multiple operators may be applied concurrently
+to a state if their combined action yields an admissible successor configuration. There is no global
+scheduler determining execution order; admissibility determines which operator compositions
+may occur. Execution order is therefore emergent and contingent on field structure rather than
+externally imposed.
+Execution failure is defined as the absence of admissible transitions. When no operator application
+yields a successor state in S, execution becomes dynamically inert with respect to the active
+operator set. This condition constitutes termination in the QFP model. Termination is thus a
+property of the field and its admissibility constraints, not a signal or instruction.
+By defining execution state and admissibility as foundational elements of QFP execution semantics,
+this chapter establishes a rigorous, field-native replacement for classical execution models.
+Execution is governed by lawful field evolution under admissible operator action, providing
+the basis for trajectory formation, concurrent composition, and contract-constrained execution
+developed in subsequent chapters.
+
+2 Transition Rules and Field Evolution
+Having defined execution states as admissible field configurations and admissibility as the primary
+execution law, we now formalize the rules governing state transitions and the resulting evolution
+of the computational field. These transition rules specify how execution progresses without
+recourse to instruction sequencing, control flow, or centralized scheduling.
+A transition rule in QFP specifies the conditions under which a Quansistor operator may induce
+a valid state transition. Let st ∈ S be the current execution state and let Q be a candidate
+operator. The basic transition rule is given by
+
+st+1 = Q(st) if and only if A(st, Q) = true,
+
+where A denotes the admissibility predicate defined previously. This rule is exhaustive: no other
+mechanism may induce execution progress.
+Transition rules do not impose a total order on operator application. Instead, they define a
+partial order determined by operator compatibility and field structure. When multiple operators
+satisfy admissibility simultaneously, their application order is not prescribed. If the operators
+commute or act on disjoint local domains, they may be applied concurrently, yielding a single
+admissible successor state. If they do not commute, admissibility restricts which compositions
+are permitted.
+Field evolution is defined as the accumulation of admissible transitions over time. An execution
+trajectory is a sequence of states
+
+s0 → s1 → · · · → sT
+
+39
+
+
+
+such that each transition satisfies the transition rule. This trajectory represents the lawful
+evolution of the field under operator action. There is no distinguished notion of a step counter
+or clock; progression is defined purely by the existence of admissible transitions.
+Non-determinism arises naturally when multiple admissible transitions are available. QFP
+execution semantics do not resolve such nondeterminism internally. Instead, all admissible
+transitions are considered valid evolutions of the field. Constraints on nondeterminism, when
+required, are imposed through native field contracts rather than through execution semantics
+themselves.
+Field evolution may exhibit stable, oscillatory, or convergent behavior depending on the operator
+set and admissibility constraints. Stable evolution corresponds to trajectories that remain within
+a bounded region of the state space, while convergent evolution leads to terminal states with no
+further admissible transitions. Oscillatory evolution reflects cyclic admissibility patterns within
+the field.
+By defining transition rules solely in terms of admissibility and operator action, QFP execution
+semantics ensure that field evolution is lawful, compositional, and intrinsically parallel. These
+rules replace classical notions of sequential execution with a model in which computation unfolds
+as the evolution of a field constrained by explicit admissibility laws. This formulation prepares the
+ground for analyzing concurrency, determinism control, and contract integration in subsequent
+chapters.
+
+3 Concurrency and Trajectory Formation
+Concurrency in the Quansistor Field Processor is not introduced as a scheduling strategy or
+performance optimization. It is a direct consequence of locality and admissibility within the
+execution field. When multiple Quansistor operators may act without violating admissibility
+constraints, concurrent execution arises naturally as lawful field evolution.
+Let st ∈ S be an execution state and let {Qi} be a set of operators admissible at st. Concurrency
+is defined by the existence of operator subsets whose combined action yields an admissible
+successor state. If a set of operators( {Qi1 , . . . , Qi } sa)tisfies
+
+k
+
+A st, Qi1 ◦ · · · ◦ Qi = true,
+k
+
+then their concurrent application constitutes a valid execution step. No additional coordination
+mechanism is required.
+Execution trajectories emerge from sequences of such admissible transitions. A trajectory
+represents a particular evolution of the field under a specific selection of admissible operator
+compositions. When multiple admissible compositions exist, execution may branch into dis-
+tinct trajectories. These branches represent alternative but equally valid evolutions of the
+computational field.
+Trajectory formation is governed by the structure of admissibility rather than by explicit control
+flow. Branching occurs when admissibility admits multiple non-equivalent successor states.
+Merging occurs when distinct trajectories converge to a common admissible configuration. Both
+phenomena are intrinsic to field dynamics and do not require symbolic branching or join constructs.
+Concurrency and nondeterminism are therefore inseparable in the QFP model. The presence
+of concurrent admissible operators implies the existence of multiple possible trajectories. QFP
+execution semantics do not privilege one trajectory over another. Selection among trajectories,
+when required, is external to execution semantics and is governed by native field contracts or
+higher-level governance mechanisms.
+Importantly, concurrency does not imply interference. Because admissibility constrains operator
+
+40
+
+
+
+interaction, concurrent execution preserves field validity by construction. Interference arises only
+when operator domains overlap in ways that violate admissibility, in which case concurrency is
+disallowed rather than corrected after the fact.
+By defining concurrency as simultaneous admissibility and trajectories as emergent sequences of
+admissible transitions, this chapter establishes a unified view of parallelism and execution flow
+in QFP. Computation unfolds as a branching and converging family of lawful field evolutions,
+providing the structural basis for determinism control, contract enforcement, and virtualized
+field execution developed in subsequent documents.
+
+4 Termination, Stability, and Execution Completion
+In field-native execution, termination and completion are not enforced through explicit control
+signals or halting instructions. They arise intrinsically from the structure of admissibility and the
+dynamics of operator composition. This chapter formalizes the notions of termination, stability,
+and execution completion within the QFP execution semantics.
+Termination in QFP is defined as the absence of admissible transitions. Let s ∈ S be an execution
+state. Execution is said to terminate at s if there exists no Quansistor operator Q such that
+
+A(s, Q) = true.
+
+In this condition, the field is dynamically inert with respect to the active operator set. Termination
+is therefore a property of the field configuration and admissibility constraints, not an explicit
+event or signal.
+Stability characterizes regions of the execution state space in which admissible transitions exist
+but do not lead to unbounded or disruptive evolution. A state or class of states is stable if all
+admissible trajectories originating from it remain within a bounded region of S under continued
+operator application. Stability identifies execution regimes in which computation proceeds
+predictably, even in the presence of concurrency and nondeterminism.
+Stable execution regimes serve as the field-native analogue of loops, fixed points, and iterative
+processes. Unlike classical loops, which are syntactic constructs, stability emerges from operator
+interaction and admissibility structure. Oscillatory behavior corresponds to cyclic stability, while
+convergence corresponds to trajectories approaching a terminal or quasi-terminal region of the
+state space.
+Execution completion is distinguished from termination. Completion refers to the realization
+of a computational objective, defined as the field reaching a configuration class designated as
+complete under a given interpretation or contract. Completion may occur before termination
+if admissible transitions remain available but are no longer relevant to the computational goal.
+Conversely, termination may occur without completion if execution becomes inert before reaching
+a desired configuration class.
+Because completion criteria are external to execution semantics, QFP does not privilege any
+particular notion of success or output. Completion is identified through projection or contract
+evaluation applied to the terminal or stable field configuration. This separation preserves the
+purity of execution semantics while allowing diverse interpretations and uses of field evolution.
+By defining termination, stability, and execution completion as intrinsic properties of admissibility
+and field dynamics, this chapter completes the formal execution semantics of QFP. Execution is
+governed entirely by lawful field evolution under operator action, without recourse to symbolic
+control constructs. This foundation enables the development of operator-first instruction spaces
+and field-native scheduling mechanisms in subsequent chapters, where execution structure is
+shaped by operator selection rather than by procedural specification.
+
+41
